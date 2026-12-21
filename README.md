@@ -1,25 +1,57 @@
-# Superconscious — Intelligence, beyond limits
+<div align="center">
 
-A local recreation of the website visible in the supplied screen recording. The previous Rah travel project has been removed.
+<h1>Superconscious — AI Concept Showcase</h1>
 
-Run `npm start` and open http://localhost:3000. No build step or installation is required. Three.js is vendored locally; the site makes no external asset requests.
+<p>Interactive creative-coding web experience featuring a rotating 4-card carousel, Three.js particle ring, pinned horizontal gallery, and a procedural metallic star scene.</p>
 
-The experience includes a rotating four-card carousel, an interactive Three.js particle ring, a pinned horizontal project gallery, floating artwork that transitions into a full-screen metallic-star scene, and a purple prompt panel that rotates away into the closing screen. The star is a procedural rounded mesh with physically based metallic shading. Scroll and pointer interactions, small-screen layouts, keyboard navigation, dialog focus handling, and reduced-motion support are included.
+<p>![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)</p>
 
-Search, card details, project previews, prompt copying, pricing previews, and the journey form work. Journey requests are stored in `data/join.jsonl`; no email, real AI inference, payment, or subscription service is connected. Unseen button destinations were implemented as matching preview flows. Visible reference text, including the creative-community count, was reproduced from the recording and is not an independently verified business claim.
+<p><a href="https://ai-beyond-pearl.vercel.app"><strong>Live Demo &rarr; ai-beyond-pearl.vercel.app</strong></a></p>
 
-Artwork was extracted from the user-supplied recording; its resolution is limited by that recording. The original site's source code, assets, exact animation curves, and unseen flows were not provided, so this is a visual reconstruction rather than a verified pixel-identical copy. The separate Gravity prompt was not used as the design specification.
+<p>Built and maintained by <strong>Hamza Rehman</strong> (<a href="https://github.com/HamzaRehman-CS/AI-Beyond">HamzaRehman-CS/AI-Beyond</a>).</p>
 
-`dist/index.html`, `dist/style.css`, and `dist/app.js` contain the site. `server.mjs` serves it and handles local requests. `reference/` contains extracted frames and screenshot comparisons. `verify.cjs` checks rendering, search, dialogs, local signup, and mobile overflow. The test removes its own signup record after completion.
+<p><a href="#key-features">Features</a> · <a href="#performance">Performance</a> · <a href="#tech-stack">Tech Stack</a> · <a href="#getting-started">Getting Started</a></p>
+
+</div>
+
+---
+
+## Overview
+
+**Superconscious — Intelligence, beyond limits** is an interactive visual web showcase featuring rich WebGL scenes, scroll-synchronized transitions, and adaptive hardware quality scaling — served locally with zero external runtime dependencies.
+
+## Key Features
+
+- **Interactive Three.js Scenes:** Live particle ring and a procedural rounded metallic star with physically based shading.
+- **Editorial Motion:** Rotating four-card hero carousel, pinned horizontal project gallery, floating artwork transitions, and rotating prompt panel.
+- **Interactive Flows:** Search, card detail dialogs, project previews, prompt copying, pricing previews, and keyboard-accessible navigation.
+- **Reduced Motion Support:** Respects OS motion preferences and pauses idle animations offscreen or behind dialogs.
 
 ## Performance
 
-Wheel and touch input use native browser scrolling. Navigation links use native smooth scrolling, with instant navigation when reduced motion is enabled. The animation loop caches layout measurements, updates only visible sections, and sleeps on static sections, hidden tabs, and behind open dialogs. Decorative CSS animation also pauses offscreen and behind dialogs. In Updates, the floating artwork uses compositor transforms during scrolling; the metallic-star scene holds its last frame until scrolling settles, then renders once at the final position.
+- Adaptive quality tiers (`low` / `balanced` / `high`: 5,000 / 10,000 / 22,000 particles) based on device memory, CPU cores, viewport size, and frame timing.
+- Lazy WebGL initialization near visible sections and fixed drawing-buffer sizing during scroll expansion.
+- Native browser scrolling with cached layout measurements and compositor-only transforms.
 
-WebGL scenes initialize near their sections. The metallic-star canvas has a fixed drawing-buffer size and its panel uses compositor transforms during expansion, avoiding repeated canvas allocation. Images below the hero load lazily. Animated SVG noise and expensive background blurs have been removed.
+## Tech Stack
 
-Quality starts from device memory, processor count, viewport size, and data-saving preferences. Low / balanced / high modes use 5,000 / 10,000 / 22,000 particles and cap pixel ratio at 0.85 / 1.1 / 1.4. Sustained slow frames automatically reduce quality. Low mode also uses a simpler metal material and smaller mesh. Mobile scroll sections are shorter and carousel touch controls have larger hit areas.
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| Frontend | **HTML5, CSS3, Vanilla JavaScript** | Fast zero-framework interactive interface |
+| 3D / WebGL | **Three.js (vendored locally)** | Particle ring and procedural metallic star scenes |
+| Hosting | **Vercel** | Production deployment |
 
-In a short Chromium mobile test at 390×844, device pixel ratio 2, simulated 2-core / 2 GB hardware hints, and 4× CPU throttling, the optimized hero averaged 16.8 ms/frame, the particle scene 16.5 ms/frame, and the star scene 20.2 ms/frame. These are synthetic results on the development machine, not a guarantee for every physical device. Raw before/after results are in `reference/performance-before.json` and `reference/performance-after.json`.
+## Getting Started
 
-`node reference/optimization-check.cjs` verifies native scroll response, low-device settings, lazy scene initialization, dialog/offscreen/reduced-motion idle behavior, fixed canvas allocation during scrolling, navigation, search, and a 320px-wide layout.
+```bash
+git clone https://github.com/HamzaRehman-CS/AI-Beyond.git
+cd AI-Beyond
+```
+
+Open `index.html` via a local static server or preview the live Vercel deployment linked above.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/HamzaRehman-CS">Hamza Rehman</a> · <a href="https://hamza-delta.vercel.app">Portfolio</a> · <a href="https://ai-beyond-pearl.vercel.app">Live Demo</a></sub>
+</div>
